@@ -14,6 +14,11 @@ export interface Post {
   status: PostStatus;
   repliesCount: number;
   reportCount: number;
+  /** Set when this post was shared from a specific activity's own
+   *  discussion thread, rather than the general Forum — see
+   *  "espace par activité" in the technical proposal doc. Posts still
+   *  go through the exact same moderation queue either way. */
+  activityId?: string;
 }
 
 /**
@@ -63,9 +68,15 @@ export class CommunityService {
     },
   ];
 
-  /** Published posts for everyone, plus the caller's own posts of any status. */
-  list(phone?: string): Post[] {
-    return this.posts.filter((p) => p.status === 'published' || p.authorPhone === phone);
+  /** Published posts for everyone, plus the caller's own posts of any
+   *  status — optionally scoped to one activity's thread instead of the
+   *  general Forum. */
+  list(phone?: string, activityId?: string): Post[] {
+    return this.posts.filter(
+      (p) =>
+        (p.status === 'published' || p.authorPhone === phone) &&
+        (activityId === undefined || p.activityId === activityId),
+    );
   }
 
   create(phone: string, dto: CreatePostDto): Post {
@@ -80,6 +91,7 @@ export class CommunityService {
       status: 'pending',
       repliesCount: 0,
       reportCount: 0,
+      activityId: dto.activityId,
     };
     this.posts.push(post);
     return post;

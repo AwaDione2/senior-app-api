@@ -1,4 +1,4 @@
-import { IsIn, IsString } from 'class-validator';
+import { IsIn, IsOptional, IsString } from 'class-validator';
 
 export class CreatePostDto {
   @IsString()
@@ -9,4 +9,9 @@ export class CreatePostDto {
 
   @IsIn(['Texte', 'Photo', 'Audio'])
   format: 'Texte' | 'Photo' | 'Audio';
+
+  /** Set when posting from an activity's own discussion thread. */
+  @IsOptional()
+  @IsString()
+  activityId?: string;
 }
