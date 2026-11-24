@@ -11,9 +11,10 @@ import { ModerationModule } from './moderation/moderation.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { PaymentsModule } from './payments/payments.module';
 import { AdminModule } from './admin/admin.module';
+import { CoachesModule } from './coaches/coaches.module';
 
 @Module({
-  imports: [AuthModule, UsersModule, InterestsModule, ContentModule, GroupActivitiesModule, CommunityModule, ModerationModule, NotificationsModule, PaymentsModule, AdminModule],
+  imports: [AuthModule, UsersModule, InterestsModule, ContentModule, GroupActivitiesModule, CommunityModule, ModerationModule, NotificationsModule, PaymentsModule, AdminModule, CoachesModule],
   controllers: [AppController],
   providers: [AppService],
 })
