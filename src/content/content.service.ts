@@ -30,7 +30,7 @@ export interface ContentItem {
 export class ContentService {
   constructor(private readonly usersService: UsersService) {}
 
-  private nextId = 7;
+  private nextId = 10;
   private readonly items: ContentItem[] = [
     {
       id: 'c1',
@@ -125,6 +125,57 @@ export class ContentService {
       length: '12 min',
       tags: ['Informations'],
       audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+    },
+    {
+      id: 'c7',
+      title: 'Thiéboudienne : la recette de famille, allégée',
+      format: 'Article',
+      length: '7 min',
+      tags: ['Cuisine'],
+      body:
+        'Le thiéboudienne n\'a pas besoin d\'être lourd pour être réussi — quelques ajustements suffisent ' +
+        'à l\'alléger sans perdre son goût, utile si vous surveillez le sel ou les graisses.\n\n' +
+        '1. Réduisez l\'huile de moitié dans le roux de départ : faites revenir l\'oignon et l\'ail à feu doux, ' +
+        'avec un peu d\'eau si ça attache, plutôt que de couvrir d\'huile.\n' +
+        '2. Privilégiez le poisson frais (thiof, yaboy) plutôt que fumé ou séché pour limiter le sel, et ' +
+        'faites-le griller légèrement avant de le remettre dans la sauce plutôt que de le frire entièrement.\n' +
+        '3. Doublez les légumes (chou, carotte, aubergine, manioc, bissap) par rapport au riz — ils remplissent ' +
+        'l\'assiette et réduisent naturellement la portion de féculent.\n' +
+        '4. Le riz brisé complet remplace bien le riz blanc classique et se cuit de la même façon dans le même jus.\n\n' +
+        'Le secret reste le même qu\'avant : un bon jus de cuisson, laissé mijoter longtemps à feu doux, pour ' +
+        'que le riz l\'absorbe entièrement.',
+    },
+    {
+      id: 'c8',
+      title: 'Marche active, 20 minutes guidées',
+      format: 'Audio',
+      length: '20 min',
+      tags: ['Sport'],
+      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+    },
+    {
+      id: 'c9',
+      title: 'Atelier peinture entre amateurs',
+      format: 'Programme',
+      length: '3 semaines',
+      tags: ['Art & peinture'],
+      steps: [
+        {
+          title: 'Semaine 1 — Le matériel de base',
+          description:
+            'Pas besoin de tout acheter d\'un coup : un carnet, un crayon, une boîte d\'aquarelle suffisent pour commencer.',
+        },
+        {
+          title: 'Semaine 2 — Mélanger ses couleurs',
+          description:
+            'On s\'exerce avec seulement trois couleurs primaires pour voir tout ce qu\'elles permettent d\'obtenir.',
+        },
+        {
+          title: 'Semaine 3 — Partager une œuvre au groupe',
+          description:
+            'Chacun présente un dessin ou une peinture au forum, même inachevée — l\'idée est de s\'encourager entre pairs.',
+        },
+      ],
     },
   ];
 
