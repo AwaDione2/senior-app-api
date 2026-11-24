@@ -1,4 +1,19 @@
-import { IsArray, IsIn, IsOptional, IsString } from 'class-validator';
+import { Type } from 'class-transformer';
+import {
+  IsArray,
+  IsIn,
+  IsOptional,
+  IsString,
+  ValidateNested,
+} from 'class-validator';
+
+export class ContentStepDto {
+  @IsString()
+  title: string;
+
+  @IsString()
+  description: string;
+}
 
 export class CreateContentDto {
   @IsString()
@@ -13,6 +28,23 @@ export class CreateContentDto {
   @IsArray()
   @IsString({ each: true })
   tags: string[];
+
+  /** Article body (plain text / simple markdown). */
+  @IsOptional()
+  @IsString()
+  body?: string;
+
+  /** Audio format only — hosted file URL, no upload/storage yet. */
+  @IsOptional()
+  @IsString()
+  audioUrl?: string;
+
+  /** Programme format only — the weekly/step-by-step plan. */
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ContentStepDto)
+  steps?: ContentStepDto[];
 }
 
 export class UpdateContentDto {
@@ -32,4 +64,18 @@ export class UpdateContentDto {
   @IsArray()
   @IsString({ each: true })
   tags?: string[];
+
+  @IsOptional()
+  @IsString()
+  body?: string;
+
+  @IsOptional()
+  @IsString()
+  audioUrl?: string;
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => ContentStepDto)
+  steps?: ContentStepDto[];
 }

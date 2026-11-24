@@ -1,4 +1,4 @@
-import { Controller, Get, Headers } from '@nestjs/common';
+import { Controller, Get, Headers, Param } from '@nestjs/common';
 import { tryPhoneFromAuthHeader } from '../auth/token.util';
 import { ContentService } from './content.service';
 
@@ -10,5 +10,10 @@ export class ContentController {
   @Get()
   list(@Headers('authorization') authHeader?: string) {
     return this.contentService.list(tryPhoneFromAuthHeader(authHeader));
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.contentService.findOne(id);
   }
 }
