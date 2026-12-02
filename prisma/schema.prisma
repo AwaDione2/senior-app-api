@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  // Runtime queries — point this at Supabase's pooler (Supavisor) connection.
+  url       = env("DATABASE_URL")
+  // Only used by `prisma migrate` — needs a direct, non-pooled connection.
+  directUrl = env("DIRECT_URL")
+}
+
+/// Merges what used to be two separate in-memory stores (AuthService's
+/// pinHash map + UsersService's Profile map) — they were always created
+/// and looked up together by phone, so one table now. pinHash is nullable
+/// because the back-office can create a bare profile (to pre-assign a
+/// coach, say) for a phone that hasn't gone through /auth/register yet.
+model User {
+  phone      String   @id
+  pinHash    String?
+  fullName   String?
+  username   String?
+  country    String?
+  region     String?
+  locality   String?
+  ageRange   String?
+  education  String?
+  profession String?
+  interests  String[] @default([])
+  topics     String[] @default([])
+  active     Boolean  @default(true)
+  coachId    String?
+  coach      Coach?   @relation(fields: [coachId], references: [id], onDelete: SetNull)
+  posts      Post[]
+  createdAt  DateTime @default(now())
+}
+
+model Coach {
+  id         String          @id @default(cuid())
+  fullName   String
+  phone      String?
+  bio        String?
+  members    User[]
+  activities GroupActivity[]
+  createdAt  DateTime        @default(now())
+}
+
+enum ContentFormat {
+  Audio
+  Article
+  Programme
+}
+
+model ContentItem {
+  id        String        @id @default(cuid())
+  title     String
+  format    ContentFormat
+  length    String
+  tags      String[]      @default([])
+  /// Article only.
+  body      String?
+  /// Audio only.
+  audioUrl  String?
+  /// Programme only — [{ title, description }], validated at the DTO level.
+  steps     Json?
+  createdAt DateTime      @default(now())
+}
+
+model GroupActivity {
+  id        String   @id @default(cuid())
+  title     String
+  when      String
+  tag       String
+  /// Display label ("Coach Fatou Sow") — set by the back-office form, independent of coachId.
+  coach     String?
+  coachId   String?
+  coachRef  Coach?   @relation(fields: [coachId], references: [id], onDelete: SetNull)
+  posts     Post[]
+  createdAt DateTime @default(now())
+}
+
+enum PostFormat {
+  Texte
+  Photo
+  Audio
+}
+
+enum PostStatus {
+  pending
+  published
+  rejected
+}
+
+model Post {
+  id             String         @id @default(cuid())
+  authorPhone    String?
+  author         User?          @relation(fields: [authorPhone], references: [phone], onDelete: SetNull)
+  authorUsername String
+  title          String
+  format         PostFormat
+  tag            String
+  status         PostStatus     @default(pending)
+  repliesCount   Int            @default(0)
+  reportCount    Int            @default(0)
+  activityId     String?
+  activity       GroupActivity? @relation(fields: [activityId], references: [id], onDelete: SetNull)
+  createdAt      DateTime       @default(now())
+}

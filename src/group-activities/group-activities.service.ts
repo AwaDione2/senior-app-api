@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
 import { CreateActivityDto, UpdateActivityDto } from './dto/activity.dto';
 
 export interface GroupActivity {
@@ -6,69 +7,42 @@ export interface GroupActivity {
   title: string;
   when: string;
   tag: string;
-  coach?: string;
-  coachId?: string;
+  coach?: string | null;
+  coachId?: string | null;
 }
 
-/**
- * Static schedule for now — matches Ecran4-RDV.dc.html. Swap for a real
- * repository (and the Admin back-office's activity scheduler) once
- * Postgres/Supabase is wired up.
- */
 @Injectable()
 export class GroupActivitiesService {
-  private nextId = 4;
-  private readonly items: GroupActivity[] = [
-    {
-      id: 'a1',
-      title: 'Sport doux en groupe',
-      when: "Aujourd'hui · 15h00",
-      tag: 'Sport',
-      coach: 'Coach Fatou Sow',
-      coachId: 'co1',
-    },
-    {
-      id: 'a2',
-      title: "Forum d'échange : Mariage & transmission",
-      when: "Aujourd'hui · 17h00",
-      tag: 'Social',
-    },
-    {
-      id: 'a3',
-      title: "Partage d'expérience : commerce & entrepreneuriat",
-      when: 'Demain · 10h00',
-      tag: 'Commerce',
-      coach: 'Coach Moussa Ndiaye',
-      coachId: 'co2',
-    },
-  ];
+  constructor(private readonly prisma: PrismaService) {}
 
-  list(): GroupActivity[] {
-    return this.items;
+  async list(): Promise<GroupActivity[]> {
+    return this.prisma.groupActivity.findMany({ orderBy: { createdAt: 'asc' } });
   }
 
-  next(): GroupActivity {
-    return this.items[0];
+  async next(): Promise<GroupActivity> {
+    const items = await this.list();
+    return items[0];
+  }
+
+  async findOne(id: string): Promise<GroupActivity | null> {
+    return this.prisma.groupActivity.findUnique({ where: { id } });
   }
 
   // --- Admin back-office CRUD (Activités) ---
 
-  create(dto: CreateActivityDto): GroupActivity {
-    const item: GroupActivity = { id: `a${this.nextId++}`, ...dto };
-    this.items.push(item);
-    return item;
+  async create(dto: CreateActivityDto): Promise<GroupActivity> {
+    return this.prisma.groupActivity.create({ data: dto });
   }
 
-  update(id: string, dto: UpdateActivityDto): GroupActivity {
-    const index = this.items.findIndex((i) => i.id === id);
-    if (index === -1) throw new NotFoundException('No such activity');
-    this.items[index] = { ...this.items[index], ...dto };
-    return this.items[index];
+  async update(id: string, dto: UpdateActivityDto): Promise<GroupActivity> {
+    const existing = await this.prisma.groupActivity.findUnique({ where: { id } });
+    if (!existing) throw new NotFoundException('No such activity');
+    return this.prisma.groupActivity.update({ where: { id }, data: dto });
   }
 
-  delete(id: string): void {
-    const index = this.items.findIndex((i) => i.id === id);
-    if (index === -1) throw new NotFoundException('No such activity');
-    this.items.splice(index, 1);
+  async delete(id: string): Promise<void> {
+    const existing = await this.prisma.groupActivity.findUnique({ where: { id } });
+    if (!existing) throw new NotFoundException('No such activity');
+    await this.prisma.groupActivity.delete({ where: { id } });
   }
 }

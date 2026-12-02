@@ -12,9 +12,10 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { PaymentsModule } from './payments/payments.module';
 import { AdminModule } from './admin/admin.module';
 import { CoachesModule } from './coaches/coaches.module';
+import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
-  imports: [AuthModule, UsersModule, InterestsModule, ContentModule, GroupActivitiesModule, CommunityModule, ModerationModule, NotificationsModule, PaymentsModule, AdminModule, CoachesModule],
+  imports: [PrismaModule, AuthModule, UsersModule, InterestsModule, ContentModule, GroupActivitiesModule, CommunityModule, ModerationModule, NotificationsModule, PaymentsModule, AdminModule, CoachesModule],
   controllers: [AppController],
   providers: [AppService],
 })

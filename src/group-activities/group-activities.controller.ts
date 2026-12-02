@@ -17,10 +17,10 @@ export class GroupActivitiesController {
   }
 
   @Post(':id/join')
-  join(@Param('id') id: string) {
-    const activity = this.groupActivitiesService.list().find((a) => a.id === id);
+  async join(@Param('id') id: string) {
+    const activity = await this.groupActivitiesService.findOne(id);
     if (!activity) throw new NotFoundException('No such activity');
-    // TODO: track participants once Postgres is wired up.
+    // TODO: track participants now that Postgres is wired up.
     return { joined: true, activity };
   }
 }

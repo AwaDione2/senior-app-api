@@ -6,8 +6,9 @@ import { CommunityService } from '../community/community.service';
 export class ModerationService {
   constructor(private readonly communityService: CommunityService) {}
 
-  queue() {
-    return this.communityService.all().filter((p) => p.status === 'pending');
+  async queue() {
+    const posts = await this.communityService.all();
+    return posts.filter((p) => p.status === 'pending');
   }
 
   decide(id: string, approve: boolean) {
