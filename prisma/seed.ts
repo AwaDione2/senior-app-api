@@ -39,30 +39,44 @@ async function main() {
     },
     {
       id: 'c2',
-      title: 'Club lecture : les classiques sénégalais',
+      title: 'Club lecture : les grands classiques, gratuits',
       format: 'Programme',
       length: '4 semaines',
       tags: ['Lecture'],
+      // Books are picked for a confirmed-legal free full text (public domain,
+      // hosted by us under public/books/ — see ContentStep.freeUrl) rather
+      // than for a Senegalese theme; none of the three Senegalese classics
+      // originally considered here (Bâ, Kane, Sembène) are public domain.
       steps: [
         {
-          title: 'Semaine 1 — Une si longue lettre (Mariama Bâ)',
+          title: "Semaine 1 — Candide, ou l'Optimisme (Voltaire)",
           description:
-            'Lecture des 10 premiers chapitres. Partagez au forum : quel passage vous a le plus marqué ?',
+            "Garder son discernement et son espoir face aux épreuves. Partagez au forum : quel passage vous a le plus marqué ?",
+          author: 'Voltaire (1759)',
+          freeAvailable: true,
+          freeUrl: '/books/candide.pdf',
         },
         {
-          title: "Semaine 2 — L'Aventure ambiguë (Cheikh Hamidou Kane)",
+          title: 'Semaine 2 — Boule de suif (Maupassant)',
           description:
-            "On discute du dilemme entre l'école coranique et l'école française vécu par Samba Diallo.",
+            'Une nouvelle courte : hypocrisie sociale et solidarité, en une seule séance.',
+          author: 'Guy de Maupassant (1880)',
+          freeAvailable: true,
+          freeUrl: '/books/boule-de-suif.pdf',
         },
         {
-          title: 'Semaine 3 — Les Bouts de bois de Dieu (Ousmane Sembène)',
+          title: 'Semaine 3 — Le Comte de Monte-Cristo, Tome I (Dumas)',
           description:
-            'La grève des cheminots Dakar-Niger : un roman choral sur la dignité et la solidarité.',
+            'Lecture des premiers chapitres : justice, patience et vengeance.',
+          author: 'Alexandre Dumas (1844)',
+          freeAvailable: true,
+          freeUrl: '/books/monte-cristo-tome-1.pdf',
         },
         {
-          title: 'Semaine 4 — Votre classique sénégalais préféré',
+          title: 'Semaine 4 — Votre livre préféré',
           description:
-            "Séance libre : chacun présente au groupe un livre qui l'a marqué, sénégalais ou non.",
+            "Séance libre : chacun présente au groupe un livre qui l'a marqué.",
+          freeAvailable: false,
         },
       ],
     },

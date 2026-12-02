@@ -6,6 +6,12 @@ import { CreateContentDto, UpdateContentDto } from './dto/content.dto';
 export interface ContentStep {
   title: string;
   description: string;
+  /** Programme/"Club lecture" steps only — the book this week proposes. */
+  author?: string;
+  /** Whether `freeUrl` points to a legally free (public-domain) full text. */
+  freeAvailable?: boolean;
+  /** Relative path served by this API (e.g. "/books/candide.pdf") or an absolute URL. */
+  freeUrl?: string;
 }
 
 export interface ContentItem {

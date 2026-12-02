@@ -1,6 +1,7 @@
 import { Type } from 'class-transformer';
 import {
   IsArray,
+  IsBoolean,
   IsIn,
   IsOptional,
   IsString,
@@ -13,6 +14,21 @@ export class ContentStepDto {
 
   @IsString()
   description: string;
+
+  /** Programme/"Club lecture" steps only — the book this week proposes. */
+  @IsOptional()
+  @IsString()
+  author?: string;
+
+  /** Whether `freeUrl` points to a legally free (public-domain) full text. */
+  @IsOptional()
+  @IsBoolean()
+  freeAvailable?: boolean;
+
+  /** Relative path served by this API (e.g. "/books/candide.pdf") or an absolute URL. */
+  @IsOptional()
+  @IsString()
+  freeUrl?: string;
 }
 
 export class CreateContentDto {
