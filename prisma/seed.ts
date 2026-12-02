@@ -73,10 +73,12 @@ async function main() {
           freeUrl: '/books/monte-cristo-tome-1.pdf',
         },
         {
-          title: 'Semaine 4 — Votre livre préféré',
+          title: 'Semaine 4 — Le Colonel Chabert (Balzac)',
           description:
-            "Séance libre : chacun présente au groupe un livre qui l'a marqué.",
-          freeAvailable: false,
+            'Un soldat napoléonien, cru mort, revient se battre pour son identité : mémoire, reconnaissance et justice.',
+          author: 'Honoré de Balzac (1832)',
+          freeAvailable: true,
+          freeUrl: '/books/le-colonel-chabert.pdf',
         },
       ],
     },
