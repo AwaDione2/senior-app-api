@@ -42,7 +42,6 @@ async function main() {
       format: 'Audio',
       length: '10 min',
       tags: ['Santé'],
-      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
       // Linked (not hosted) — see ContentItem.videoUrl: unlike the Club
       // lecture PDFs, embedding/linking a public YouTube video needs no
       // Creative Commons/public-domain check, since we never redistribute it.
