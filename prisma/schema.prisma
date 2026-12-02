@@ -61,6 +61,10 @@ model ContentItem {
   body      String?
   /// Audio only.
   audioUrl  String?
+  /// Audio only — an external demo video (e.g. YouTube) linked, not hosted
+  /// (unlike `ContentStep.freeUrl` for books, which we host ourselves since
+  /// that requires redistributing the full text — a link doesn't).
+  videoUrl  String?
   /// Programme only — [{ title, description }], validated at the DTO level.
   steps     Json?
   createdAt DateTime      @default(now())

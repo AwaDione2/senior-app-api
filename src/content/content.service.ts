@@ -24,6 +24,8 @@ export interface ContentItem {
   body?: string | null;
   /** Audio only — hosted file URL. */
   audioUrl?: string | null;
+  /** Audio only — an external demo video (e.g. YouTube), linked not hosted. */
+  videoUrl?: string | null;
   /** Programme only — the weekly/step-by-step plan. */
   steps?: ContentStep[] | null;
 }

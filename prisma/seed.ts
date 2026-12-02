@@ -27,7 +27,14 @@ async function main() {
     tags: string[];
     body?: string;
     audioUrl?: string;
-    steps?: { title: string; description: string }[];
+    videoUrl?: string;
+    steps?: {
+      title: string;
+      description: string;
+      author?: string;
+      freeAvailable?: boolean;
+      freeUrl?: string;
+    }[];
   }> = [
     {
       id: 'c1',
@@ -36,6 +43,10 @@ async function main() {
       length: '10 min',
       tags: ['Santé'],
       audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+      // Linked (not hosted) — see ContentItem.videoUrl: unlike the Club
+      // lecture PDFs, embedding/linking a public YouTube video needs no
+      // Creative Commons/public-domain check, since we never redistribute it.
+      videoUrl: 'https://www.youtube.com/watch?v=3n7W4mbgG4w',
     },
     {
       id: 'c2',

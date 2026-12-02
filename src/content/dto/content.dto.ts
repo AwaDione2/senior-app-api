@@ -55,6 +55,11 @@ export class CreateContentDto {
   @IsString()
   audioUrl?: string;
 
+  /** Audio format only — an external demo video (e.g. YouTube), linked not hosted. */
+  @IsOptional()
+  @IsString()
+  videoUrl?: string;
+
   /** Programme format only — the weekly/step-by-step plan. */
   @IsOptional()
   @IsArray()
@@ -88,6 +93,10 @@ export class UpdateContentDto {
   @IsOptional()
   @IsString()
   audioUrl?: string;
+
+  @IsOptional()
+  @IsString()
+  videoUrl?: string;
 
   @IsOptional()
   @IsArray()
