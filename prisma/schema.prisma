@@ -32,7 +32,28 @@ model User {
   coachId    String?
   coach      Coach?   @relation(fields: [coachId], references: [id], onDelete: SetNull)
   posts      Post[]
+  reminders  Reminder[]
   createdAt  DateTime @default(now())
+}
+
+enum ReminderType {
+  RendezVous
+  Medicament
+  Autre
+}
+
+/// "Système de rappel de rendez-vous ou prise de médicament" — personal,
+/// one-off reminders. The app schedules the actual OS notification itself
+/// (flutter_local_notifications); this table is just what syncs across a
+/// reinstall/new device and what the Rappels screen lists.
+model Reminder {
+  id          String       @id @default(cuid())
+  userPhone   String
+  user        User         @relation(fields: [userPhone], references: [phone], onDelete: Cascade)
+  type        ReminderType
+  label       String
+  scheduledAt DateTime
+  createdAt   DateTime     @default(now())
 }
 
 model Coach {

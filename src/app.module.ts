@@ -15,6 +15,7 @@ import { PaymentsModule } from './payments/payments.module';
 import { AdminModule } from './admin/admin.module';
 import { CoachesModule } from './coaches/coaches.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { RemindersModule } from './reminders/reminders.module';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { PrismaModule } from './prisma/prisma.module';
     PaymentsModule,
     AdminModule,
     CoachesModule,
+    RemindersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
