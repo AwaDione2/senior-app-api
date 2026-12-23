@@ -92,16 +92,22 @@ model ContentItem {
 }
 
 model GroupActivity {
-  id        String   @id @default(cuid())
+  id        String    @id @default(cuid())
   title     String
   when      String
+  /// The real moment the session starts — drives "next" and the client's
+  /// à venir/en cours/terminée state. Nullable because `when` long predates
+  /// it (free text typed in the back-office, e.g. "Aujourd'hui · 15h00",
+  /// never updated once the day passed — the bug an external UX review
+  /// caught live, 2026-12). Optional on create so old rows keep working.
+  startAt   DateTime?
   tag       String
   /// Display label ("Coach Fatou Sow") — set by the back-office form, independent of coachId.
   coach     String?
   coachId   String?
-  coachRef  Coach?   @relation(fields: [coachId], references: [id], onDelete: SetNull)
+  coachRef  Coach?    @relation(fields: [coachId], references: [id], onDelete: SetNull)
   posts     Post[]
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
 }
 
 enum PostFormat {

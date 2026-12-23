@@ -1,4 +1,4 @@
-import { IsOptional, IsString } from 'class-validator';
+import { IsDateString, IsOptional, IsString } from 'class-validator';
 
 export class CreateActivityDto {
   @IsString()
@@ -6,6 +6,13 @@ export class CreateActivityDto {
 
   @IsString()
   when: string;
+
+  /** ISO 8601 — the real session start, used for /activities/next and the
+   * client's à venir/en cours/terminée state. `when` stays the free-text
+   * label shown on screen. */
+  @IsOptional()
+  @IsDateString()
+  startAt?: string;
 
   @IsString()
   tag: string;
@@ -27,6 +34,10 @@ export class UpdateActivityDto {
   @IsOptional()
   @IsString()
   when?: string;
+
+  @IsOptional()
+  @IsDateString()
+  startAt?: string;
 
   @IsOptional()
   @IsString()

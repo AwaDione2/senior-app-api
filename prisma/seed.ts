@@ -2,6 +2,21 @@ import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
+/** Demo activities need a `startAt` that's actually in the future relative
+ * to whenever this seed runs — a frozen string like "Aujourd'hui · 15h00"
+ * reads as a past, un-joinable session the moment the clock passes 15h00,
+ * which an external UX review caught live in production (2026-12). */
+function todayAt(hour: number, minute = 0): Date {
+  const d = new Date();
+  d.setHours(hour, minute, 0, 0);
+  return d;
+}
+function tomorrowAt(hour: number, minute = 0): Date {
+  const d = todayAt(hour, minute);
+  d.setDate(d.getDate() + 1);
+  return d;
+}
+
 async function main() {
   await prisma.coach.upsert({
     where: { id: 'co1' },
@@ -207,40 +222,33 @@ async function main() {
     await prisma.contentItem.upsert({ where: { id }, update: {}, create: { id, ...data } });
   }
 
-  await prisma.groupActivity.upsert({
-    where: { id: 'a1' },
-    update: {},
-    create: {
-      id: 'a1',
-      title: 'Sport doux en groupe',
-      when: "Aujourd'hui · 15h00",
-      tag: 'Sport',
-      coach: 'Coach Fatou Sow',
-      coachId: 'co1',
-    },
-  });
-  await prisma.groupActivity.upsert({
-    where: { id: 'a2' },
-    update: {},
-    create: {
-      id: 'a2',
-      title: "Forum d'échange : Mariage & transmission",
-      when: "Aujourd'hui · 17h00",
-      tag: 'Social',
-    },
-  });
-  await prisma.groupActivity.upsert({
-    where: { id: 'a3' },
-    update: {},
-    create: {
-      id: 'a3',
-      title: "Partage d'expérience : commerce & entrepreneuriat",
-      when: 'Demain · 10h00',
-      tag: 'Commerce',
-      coach: 'Coach Moussa Ndiaye',
-      coachId: 'co2',
-    },
-  });
+  const a1 = {
+    title: 'Sport doux en groupe',
+    when: "Aujourd'hui · 15h00",
+    startAt: todayAt(15),
+    tag: 'Sport',
+    coach: 'Coach Fatou Sow',
+    coachId: 'co1',
+  };
+  await prisma.groupActivity.upsert({ where: { id: 'a1' }, update: a1, create: { id: 'a1', ...a1 } });
+
+  const a2 = {
+    title: "Forum d'échange : Mariage & transmission",
+    when: "Aujourd'hui · 17h00",
+    startAt: todayAt(17),
+    tag: 'Social',
+  };
+  await prisma.groupActivity.upsert({ where: { id: 'a2' }, update: a2, create: { id: 'a2', ...a2 } });
+
+  const a3 = {
+    title: "Partage d'expérience : commerce & entrepreneuriat",
+    when: 'Demain · 10h00',
+    startAt: tomorrowAt(10),
+    tag: 'Commerce',
+    coach: 'Coach Moussa Ndiaye',
+    coachId: 'co2',
+  };
+  await prisma.groupActivity.upsert({ where: { id: 'a3' }, update: a3, create: { id: 'a3', ...a3 } });
 
   await prisma.post.upsert({
     where: { id: 'p1' },
