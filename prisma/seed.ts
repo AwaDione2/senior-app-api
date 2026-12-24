@@ -215,6 +215,19 @@ async function main() {
         },
       ],
     },
+    {
+      id: 'c10',
+      // Tag must match DIGEST_TAG in content.service.ts — a fresh item
+      // with this tag, created today, is what ContentService.todayDigest()
+      // surfaces as "Ma radio du jour". A real morning would have someone
+      // on the team (contenu, gériatre ou coach, à tour de rôle) create
+      // one of these via le back-office, pas ce script.
+      title: "Radio du jour — par l'équipe contenu",
+      format: 'Audio',
+      length: '3 min',
+      tags: ['Radio du jour', 'Informations'],
+      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    },
   ];
 
   for (const item of content) {

@@ -12,6 +12,13 @@ export class ContentController {
     return this.contentService.list(tryPhoneFromAuthHeader(authHeader));
   }
 
+  // Must come before @Get(':id') — otherwise Nest matches "daily-digest"
+  // as an :id first.
+  @Get('daily-digest/today')
+  todayDigest() {
+    return this.contentService.todayDigest();
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.contentService.findOne(id);

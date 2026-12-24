@@ -30,6 +30,13 @@ export interface ContentItem {
   steps?: ContentStep[] | null;
 }
 
+/** Reserved tag for "Ma radio du jour" entries (see [[todayDigest]]) — kept
+ * out of the regular content list so the day's digest only ever shows on
+ * its own dedicated card, never duplicated in "Quelques contenus à
+ * découvrir". Admins tag a normal Audio ContentItem with this from the
+ * existing back-office content form; no new admin UI needed. */
+export const DIGEST_TAG = 'Radio du jour';
+
 @Injectable()
 export class ContentService {
   constructor(
@@ -40,6 +47,7 @@ export class ContentService {
   /** Ranked by affinity score (shared tags with the profile) when `phone` is known — see "Personnalisation du contenu" in the technical proposal doc. */
   async list(phone?: string): Promise<ContentItem[]> {
     const items = (await this.prisma.contentItem.findMany({
+      where: { NOT: { tags: { has: DIGEST_TAG } } },
       orderBy: { createdAt: 'asc' },
     })) as ContentItem[];
     if (!phone) return items;
@@ -59,6 +67,20 @@ export class ContentService {
     const item = await this.prisma.contentItem.findUnique({ where: { id } });
     if (!item) throw new NotFoundException('No such content item');
     return item as ContentItem;
+  }
+
+  /** "Ma radio du jour" — the digest recorded *today*, or null if nobody
+   * has uploaded one yet. Never falls back to yesterday's recording: a
+   * stale digest shown as today's would misrepresent what's actually
+   * new, the same honesty rule already applied to the activity badge. */
+  async todayDigest(): Promise<ContentItem | null> {
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+    const item = await this.prisma.contentItem.findFirst({
+      where: { tags: { has: DIGEST_TAG }, createdAt: { gte: startOfDay } },
+      orderBy: { createdAt: 'desc' },
+    });
+    return item as ContentItem | null;
   }
 
   // --- Admin back-office CRUD (Contenus) ---
