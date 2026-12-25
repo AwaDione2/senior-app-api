@@ -22,7 +22,9 @@ export class GroupActivitiesService {
 
   /** The soonest session that hasn't started yet, by `startAt`. Falls back
    * to creation order for rows with no `startAt` (legacy free-text `when`,
-   * or an admin who hasn't set a time yet) so this never returns nothing. */
+   * or an admin who hasn't set a time yet). A real 404 when there are none
+   * at all — not an empty 200 body, which the app couldn't tell apart from
+   * a broken response (caught while adding a proper empty state, 2026-12). */
   async next(): Promise<GroupActivity> {
     const upcoming = await this.prisma.groupActivity.findFirst({
       where: { startAt: { gte: new Date() } },
@@ -30,6 +32,7 @@ export class GroupActivitiesService {
     });
     if (upcoming) return upcoming;
     const items = await this.list();
+    if (items.length === 0) throw new NotFoundException('No group activity scheduled');
     return items[0];
   }
 
