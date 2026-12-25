@@ -5,7 +5,7 @@ import { CreateReminderDto } from './dto/reminder.dto';
 export interface Reminder {
   id: string;
   userPhone: string;
-  type: 'RendezVous' | 'Medicament' | 'Hydratation' | 'Etirement' | 'Autre';
+  type: 'RendezVous' | 'Medicament' | 'Hydratation' | 'Etirement' | 'Priere' | 'Repas' | 'Autre';
   label: string;
   scheduledAt: Date;
   repeatDaily: boolean;

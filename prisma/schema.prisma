@@ -52,6 +52,12 @@ enum ReminderType {
   Hydratation
   /// "Faire quelques étirements" — same daily-habit intent as Hydratation.
   Etirement
+  /// "Prière / lecture spirituelle" — deliberately faith-neutral: a
+  /// reminder to take the moment, never which text to read (see
+  /// User.spiritualPractice). "Comment bien passer sa journée", 2026-12.
+  Priere
+  /// "Repas équilibré" — less sugar/salt, per the same discussion.
+  Repas
   Autre
 }
 

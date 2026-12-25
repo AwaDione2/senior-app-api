@@ -1,8 +1,8 @@
 import { IsBoolean, IsDateString, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class CreateReminderDto {
-  @IsIn(['RendezVous', 'Medicament', 'Hydratation', 'Etirement', 'Autre'])
-  type: 'RendezVous' | 'Medicament' | 'Hydratation' | 'Etirement' | 'Autre';
+  @IsIn(['RendezVous', 'Medicament', 'Hydratation', 'Etirement', 'Priere', 'Repas', 'Autre'])
+  type: 'RendezVous' | 'Medicament' | 'Hydratation' | 'Etirement' | 'Priere' | 'Repas' | 'Autre';
 
   @IsString()
   @MaxLength(140)
