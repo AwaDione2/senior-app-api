@@ -5,9 +5,10 @@ import { CreateReminderDto } from './dto/reminder.dto';
 export interface Reminder {
   id: string;
   userPhone: string;
-  type: 'RendezVous' | 'Medicament' | 'Autre';
+  type: 'RendezVous' | 'Medicament' | 'Hydratation' | 'Etirement' | 'Autre';
   label: string;
   scheduledAt: Date;
+  repeatDaily: boolean;
 }
 
 @Injectable()
@@ -28,6 +29,7 @@ export class RemindersService {
         type: dto.type,
         label: dto.label,
         scheduledAt: new Date(dto.scheduledAt),
+        repeatDaily: dto.repeatDaily ?? false,
       },
     }) as Promise<Reminder>;
   }

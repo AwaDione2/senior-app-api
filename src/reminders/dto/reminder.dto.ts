@@ -1,8 +1,8 @@
-import { IsDateString, IsIn, IsString, MaxLength } from 'class-validator';
+import { IsBoolean, IsDateString, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class CreateReminderDto {
-  @IsIn(['RendezVous', 'Medicament', 'Autre'])
-  type: 'RendezVous' | 'Medicament' | 'Autre';
+  @IsIn(['RendezVous', 'Medicament', 'Hydratation', 'Etirement', 'Autre'])
+  type: 'RendezVous' | 'Medicament' | 'Hydratation' | 'Etirement' | 'Autre';
 
   @IsString()
   @MaxLength(140)
@@ -11,4 +11,10 @@ export class CreateReminderDto {
   /** ISO 8601 — the local device clock decides when to actually notify. */
   @IsDateString()
   scheduledAt: string;
+
+  /** When true, only `scheduledAt`'s time-of-day matters — the device
+   * reschedules this every day on its own. */
+  @IsOptional()
+  @IsBoolean()
+  repeatDaily?: boolean;
 }

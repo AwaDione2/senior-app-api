@@ -34,4 +34,8 @@ export class UpdateProfileDto {
   @IsOptional()
   @IsString()
   profession?: string;
+
+  @IsOptional()
+  @IsString()
+  spiritualPractice?: string;
 }

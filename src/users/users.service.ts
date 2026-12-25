@@ -13,6 +13,7 @@ export interface Profile {
   ageRange?: string | null;
   education?: string | null;
   profession?: string | null;
+  spiritualPractice?: string | null;
   interests: string[];
   topics: string[];
   coachId?: string | null;
@@ -30,6 +31,7 @@ const PROFILE_SELECT = {
   ageRange: true,
   education: true,
   profession: true,
+  spiritualPractice: true,
   interests: true,
   topics: true,
   coachId: true,

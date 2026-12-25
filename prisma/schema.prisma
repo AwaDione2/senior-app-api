@@ -26,6 +26,13 @@ model User {
   ageRange   String?
   education  String?
   profession String?
+  /// "Islam" / "Christianisme" / "Pas de préférence" — optional, never
+  /// required to finish onboarding, and used only to pick which "Comment
+  /// bien passer sa journée" spiritual reading (Coran ou Bible) a user
+  /// sees, never to show both by default (2026-12 — this audience is
+  /// majority-Muslim with a Christian minority; her own concept doc
+  /// already calls for "contenus sénégalais avec diversité").
+  spiritualPractice String?
   interests  String[] @default([])
   topics     String[] @default([])
   active     Boolean  @default(true)
@@ -39,11 +46,17 @@ model User {
 enum ReminderType {
   RendezVous
   Medicament
+  /// "Boire de l'eau" — see repeatDaily below for why this is usually a
+  /// recurring reminder rather than a one-off (concept doc, "bien passer
+  /// sa journée", 2026-12).
+  Hydratation
+  /// "Faire quelques étirements" — same daily-habit intent as Hydratation.
+  Etirement
   Autre
 }
 
-/// "Système de rappel de rendez-vous ou prise de médicament" — personal,
-/// one-off reminders. The app schedules the actual OS notification itself
+/// "Système de rappel de rendez-vous ou prise de médicament" — personal
+/// reminders. The app schedules the actual OS notification itself
 /// (flutter_local_notifications); this table is just what syncs across a
 /// reinstall/new device and what the Rappels screen lists.
 model Reminder {
@@ -53,6 +66,11 @@ model Reminder {
   type        ReminderType
   label       String
   scheduledAt DateTime
+  /// When true, `scheduledAt`'s time-of-day repeats every day (the device
+  /// reschedules itself — see LocalNotifications.schedule) instead of
+  /// firing once. Added for habits like Hydratation/Étirement that don't
+  /// make sense as a single date (2026-12).
+  repeatDaily Boolean      @default(false)
   createdAt   DateTime     @default(now())
 }
 
