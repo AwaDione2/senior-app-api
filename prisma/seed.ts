@@ -185,7 +185,7 @@ async function main() {
     },
     {
       id: 'c8',
-      title: 'Marche active, 20 minutes guidées',
+      title: 'Marche active, 20 minutes',
       format: 'Audio',
       length: '20 min',
       tags: ['Sport'],
