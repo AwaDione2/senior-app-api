@@ -130,10 +130,23 @@ async function main() {
     {
       id: 'c4',
       title: 'Préparer un voyage en toute sérénité',
-      format: 'Audio',
-      length: '15 min',
+      format: 'Article',
+      length: '6 min',
       tags: ['Voyage'],
-      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+      body:
+        "Un voyage se prépare mieux qu'il ne s'improvise — que ce soit pour un mariage en région, le Magal " +
+        'de Touba ou un pèlerinage, quelques réflexes simples évitent le stress de dernière minute.\n\n' +
+        "1. Rassemblez vos documents la veille, dans une seule pochette : carte d'identité ou passeport, " +
+        "carnet de santé, ordonnances en cours, et pour un départ organisé en groupe, les papiers remis par " +
+        "l'organisateur.\n" +
+        '2. Préparez une petite trousse santé : vos médicaments habituels pour toute la durée du séjour, ' +
+        "plus quelques jours de marge, gardés dans leur emballage d'origine pour que la posologie reste lisible.\n" +
+        '3. Prévenez un proche resté sur place de votre itinéraire et de votre heure d\'arrivée prévue — ' +
+        "un message vocal suffit s'il est plus à l'aise ainsi qu'à l'écrit.\n" +
+        '4. Pour un trajet en car (Ndiaga Ndiaye, car rapide, ou grande compagnie), arrivez avec de la marge : ' +
+        'ces départs n\'attendent pas, et une place assise près de l\'avant limite la fatigue sur les longs trajets.\n' +
+        '5. Partez avec le téléphone chargé à 100 % et son chargeur dans le bagage à main, jamais en soute.\n\n' +
+        "Avec ces quelques points vérifiés à l'avance, il ne reste plus qu'à profiter du voyage.",
     },
     {
       id: 'c5',
@@ -159,10 +172,25 @@ async function main() {
     {
       id: 'c6',
       title: 'Rester informé sans se fatiguer',
-      format: 'Audio',
-      length: '12 min',
+      format: 'Article',
+      length: '6 min',
       tags: ['Informations'],
-      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+      body:
+        "Suivre l'actualité ne doit pas devenir une source de fatigue ou d'inquiétude permanente. Quelques " +
+        'habitudes simples permettent de rester au courant, sans s\'épuiser.\n\n' +
+        '1. Choisissez deux ou trois sources fiables (une radio nationale, un journal connu) plutôt que de ' +
+        'suivre dix fils à la fois — la répétition des mêmes informations sur plusieurs canaux ne vous apprend ' +
+        'rien de plus.\n' +
+        '2. Fixez un moment dans la journée pour les nouvelles, par exemple au réveil avec la radio ou en fin ' +
+        "d'après-midi, plutôt que de consulter votre téléphone à tout moment.\n" +
+        '3. Avant de partager un message reçu sur WhatsApp (alerte sanitaire, rumeur, vidéo choc), vérifiez-le ' +
+        "sur le site d'un média reconnu : une fausse nouvelle inquiète souvent toute une famille avant d'être " +
+        'démentie.\n' +
+        "4. Si une information vous angoisse, parlez-en à un proche ou posez la question sur le forum du Club " +
+        "avant de la croire ou de la relayer — en parler à voix haute aide souvent à y voir plus clair.\n" +
+        "5. Une actualité importante reste disponible plusieurs jours : il n'est pas nécessaire de consulter " +
+        'son téléphone toutes les heures pour ne rien manquer.\n\n' +
+        "Rester informé, c'est choisir ses sources — pas les multiplier.",
     },
     {
       id: 'c7',
@@ -186,10 +214,22 @@ async function main() {
     {
       id: 'c8',
       title: 'Marche active, 20 minutes',
-      format: 'Audio',
-      length: '20 min',
+      format: 'Article',
+      length: '5 min',
       tags: ['Sport'],
-      audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3',
+      body:
+        "La marche active est l'un des exercices les plus sûrs et les plus efficaces, à tout âge — pas besoin " +
+        'de matériel, juste une paire de chaussures confortables et 20 minutes devant vous.\n\n' +
+        '1. Échauffement (3 minutes) : marchez à votre rythme habituel, en balançant doucement les bras, pour ' +
+        "réveiller les articulations avant d'accélérer.\n" +
+        '2. Phase active (12 minutes) : accélérez le pas jusqu\'à une allure où parler reste possible mais ' +
+        'demande un peu d\'effort — c\'est le signe que le cœur travaille sans forcer.\n' +
+        '3. Reprise de souffle (3 minutes) : ralentissez progressivement plutôt que de vous arrêter d\'un coup, ' +
+        'pour laisser le rythme cardiaque redescendre en douceur.\n' +
+        '4. Étirements (2 minutes) : mollets, cuisses et bas du dos, en douceur et sans à-coups.\n\n' +
+        'Marchez de préférence tôt le matin ou en fin de journée, aux heures les plus fraîches, et gardez une ' +
+        'bouteille d\'eau à portée de main. Trois séances par semaine suffisent pour en ressentir les bienfaits ' +
+        'sur l\'endurance et le sommeil.',
     },
     {
       id: 'c9',
@@ -227,6 +267,199 @@ async function main() {
       length: '3 min',
       tags: ['Radio du jour', 'Informations'],
       audioUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    },
+    {
+      id: 'c11',
+      title: 'Bien dormir après 60 ans',
+      format: 'Article',
+      length: '6 min',
+      tags: ['Santé'],
+      body:
+        'Le sommeil change avec l\'âge, mais quelques habitudes aident à mieux dormir sans recourir ' +
+        'systématiquement aux médicaments.\n\n' +
+        '1. Gardez des horaires réguliers, y compris le week-end : se coucher et se lever à heures fixes ' +
+        "règle l'horloge interne plus efficacement qu'un long sommeil irrégulier.\n" +
+        "2. Évitez le café et le thé après 16 heures — leur effet peut durer plus longtemps qu'on ne le pense, " +
+        'même sans sensation de nervosité.\n' +
+        '3. Une courte sieste (20 minutes maximum, avant 15 heures) repose sans empêcher de dormir le soir ; ' +
+        "au-delà, elle retarde l'endormissement nocturne.\n" +
+        '4. Si le sommeil ne vient pas après 20 minutes au lit, levez-vous et faites une activité calme ' +
+        '(lecture, musique douce) plutôt que de rester à regarder le plafond.\n' +
+        '5. Une chambre fraîche, sombre et silencieuse reste la meilleure alliée du sommeil, à tout âge.\n\n' +
+        'Si les troubles persistent plusieurs semaines, mieux vaut en parler à un médecin que de s\'habituer ' +
+        'à mal dormir.',
+    },
+    {
+      id: 'c12',
+      title: 'Lire quand la vue fatigue',
+      format: 'Article',
+      length: '5 min',
+      tags: ['Lecture'],
+      body:
+        'La lecture reste accessible à tout âge, même quand la vue devient plus fatigable — quelques ' +
+        'ajustements suffisent souvent à retrouver le plaisir de lire.\n\n' +
+        '1. Augmentez la taille du texte sur votre téléphone ou votre liseuse plutôt que de rapprocher le ' +
+        "livre de vos yeux — le confort compte plus que l'habitude.\n" +
+        "2. Lisez toujours avec une lumière suffisante, idéalement une lampe orientée directement sur la page " +
+        "plutôt que l'éclairage général de la pièce.\n" +
+        '3. Faites une pause de quelques minutes toutes les 20 à 30 minutes : regarder au loin détend les ' +
+        'yeux avant de reprendre.\n' +
+        '4. Si la lecture papier fatigue trop, un livre audio permet de suivre la même histoire sans ' +
+        'solliciter la vue.\n' +
+        '5. Un rendez-vous de lecture fixe, même court, ancre l\'habitude mieux qu\'une longue séance ' +
+        'irrégulière.\n\n' +
+        "Le plaisir de lire ne dépend pas de la vitesse à laquelle on tourne les pages.",
+    },
+    {
+      id: 'c13',
+      title: 'Protéger ses plantes de la chaleur',
+      format: 'Article',
+      length: '6 min',
+      tags: ['Jardinage'],
+      body:
+        "La saison sèche et l'harmattan mettent les plantes à rude épreuve — quelques gestes simples " +
+        "limitent les dégâts sans alourdir l'entretien.\n\n" +
+        '1. Arrosez en profondeur mais moins souvent : un sol bien imbibé une à deux fois par semaine résiste ' +
+        'mieux qu\'un arrosage léger tous les jours, qui ne mouille que la surface.\n' +
+        '2. Installez vos pots et bacs à l\'ombre partielle (sous un arbre, contre un mur orienté est) pour ' +
+        "les protéger du soleil de l'après-midi, le plus agressif.\n" +
+        "3. Un paillage épais (paille de riz, feuilles sèches, coques d'arachide) réduit l'évaporation de " +
+        'moitié et protège les racines de la chaleur du sol.\n' +
+        '4. Groupez les pots entre eux : ils se protègent mutuellement du vent chaud et de la poussière de ' +
+        "l'harmattan, et l'arrosage devient plus simple à organiser.\n" +
+        '5. Les feuilles qui jaunissent ou s\'enroulent sont souvent un signe de stress hydrique, pas de ' +
+        "maladie — avant de traiter, vérifiez d'abord l'arrosage.\n\n" +
+        'Un jardin bien protégé en saison sèche repart plus vite dès les premières pluies.',
+    },
+    {
+      id: 'c14',
+      title: 'Voyager léger : ce qu\'il faut vraiment emporter',
+      format: 'Article',
+      length: '5 min',
+      tags: ['Voyage'],
+      body:
+        'Un bagage trop lourd fatigue avant même le début du voyage — voici comment emporter l\'essentiel ' +
+        "sans rien oublier d'important.\n\n" +
+        '1. Prévoyez une tenue par jour, plus une de rechange en cas d\'imprévu, plutôt que de multiplier les ' +
+        'options « au cas où ».\n' +
+        '2. Privilégiez des vêtements légers et qui sèchent vite en saison des pluies, et une veste chaude ' +
+        'légère pour les trajets de nuit en car ou en avion, souvent climatisés.\n' +
+        '3. Gardez vos médicaments, vos lunettes de rechange et vos documents importants dans le bagage à ' +
+        'main, jamais en soute — c\'est le seul bagage dont vous ne vous séparez pas.\n' +
+        '4. Un sac banane ou une pochette portée sous les vêtements protège mieux l\'argent liquide et les ' +
+        "papiers qu'un grand sac à main dans la foule d'une gare routière ou d'un aéroport.\n" +
+        '5. Laissez toujours un peu de place vide dans le bagage à l\'aller : elle sert souvent au retour, ' +
+        'pour les cadeaux ou les achats faits sur place.\n\n' +
+        "Un bagage bien pensé se porte sans effort, du départ jusqu'au retour.",
+    },
+    {
+      id: 'c15',
+      title: 'Fidéliser sa clientèle, un client à la fois',
+      format: 'Article',
+      length: '6 min',
+      tags: ['Commerce'],
+      body:
+        'Trouver un premier client est une étape ; le fidéliser en est une autre, tout aussi importante pour ' +
+        'un petit commerce.\n\n' +
+        '1. Retenez les préférences de vos clients réguliers (une taille, une couleur, un jour de livraison) ' +
+        ': se souvenir d\'un détail suffit souvent à créer la fidélité.\n' +
+        '2. Répondez rapidement aux messages, même pour dire que vous reviendrez vers la personne plus tard ' +
+        '— un client qui attend sans réponse se tourne vite vers quelqu\'un d\'autre.\n' +
+        '3. Proposez un petit geste de temps en temps (une remise, un produit offert) à vos clients les plus ' +
+        'fidèles, sans que cela devienne systématique ni attendu.\n' +
+        '4. Demandez à vos clients satisfaits de parler de vous autour d\'eux ou de partager votre catalogue ' +
+        'WhatsApp — le bouche-à-oreille reste la publicité la plus efficace et la moins coûteuse.\n' +
+        '5. Notez vos ventes et vos stocks, même simplement dans un cahier : savoir ce qui se vend bien évite ' +
+        "d'immobiliser de l'argent dans ce qui ne se vend pas.\n\n" +
+        'Un commerce qui dure se construit sur la relation, pas seulement sur le prix.',
+    },
+    {
+      id: 'c16',
+      title: 'Reconnaître les arnaques téléphoniques courantes',
+      format: 'Article',
+      length: '6 min',
+      tags: ['Informations'],
+      body:
+        'Les arnaques par téléphone ciblent souvent les personnes âgées, en jouant sur la confiance ou ' +
+        "l'urgence. Quelques réflexes simples protègent efficacement.\n\n" +
+        '1. Aucune banque, aucune administration sérieuse ne vous demandera votre code secret, votre code ' +
+        'Wave ou Orange Money par téléphone — raccrochez si on vous le demande, même si la personne semble ' +
+        'pressée ou officielle.\n' +
+        '2. Méfiez-vous d\'un appel annonçant un gain, un colis bloqué ou un proche en difficulté urgente : ' +
+        'prenez le temps de rappeler vous-même ce proche ou l\'organisme concerné, à un numéro que vous ' +
+        'connaissez déjà.\n' +
+        '3. Ne rappelez jamais un numéro inconnu qui vous a appelé une seule fois puis raccroché — certains ' +
+        'numéros surtaxés comptent justement sur ce réflexe.\n' +
+        '4. En cas de doute sur un message ou un appel, parlez-en à un proche avant d\'agir — une arnaque ' +
+        'fonctionne surtout quand on décide seul et dans la précipitation.\n' +
+        '5. Si un doute persiste après coup, contactez directement votre opérateur ou votre banque pour ' +
+        'vérifier, plutôt que de rappeler le numéro reçu.\n\n' +
+        'La règle la plus sûre reste simple : en cas de pression ou d\'urgence inhabituelle, on raccroche et ' +
+        'on vérifie.',
+    },
+    {
+      id: 'c17',
+      title: 'Bien conserver ses restes et ses aliments',
+      format: 'Article',
+      length: '6 min',
+      tags: ['Cuisine'],
+      body:
+        "Avec la chaleur, les aliments se conservent moins longtemps qu'on ne le pense — quelques règles " +
+        'simples évitent le gaspillage et les désagréments digestifs.\n\n' +
+        '1. Ne laissez jamais un plat cuisiné plus de deux heures à température ambiante ; au-delà, mettez-le ' +
+        'au réfrigérateur même encore chaud, dans un récipient peu profond pour qu\'il refroidisse plus vite.\n' +
+        '2. Les restes de riz sont particulièrement sensibles à la chaleur : consommez-les dans les 24 heures ' +
+        'et réchauffez-les bien à cœur, sans les réchauffer plusieurs fois de suite.\n' +
+        '3. Sans réfrigérateur, cuisinez en quantité adaptée au repas du jour plutôt qu\'en grande quantité ' +
+        'pour plusieurs jours, surtout pour le poisson et la viande.\n' +
+        '4. Lavez les légumes et les fruits à l\'eau claire, et pelez-les si vous n\'êtes pas sûr de la ' +
+        'qualité de l\'eau utilisée pour les cultiver.\n' +
+        '5. Un aliment qui change d\'odeur ou d\'aspect ne doit jamais être « goûté pour vérifier » : en cas ' +
+        'de doute, mieux vaut le jeter.\n\n' +
+        'Bien conserver ses aliments, c\'est aussi prendre soin de sa santé au quotidien.',
+    },
+    {
+      id: 'c18',
+      title: 'Des exercices en position assise, pour tous les jours',
+      format: 'Article',
+      length: '5 min',
+      tags: ['Sport'],
+      body:
+        'Pas besoin de se lever pour bouger : ces quelques exercices, faits assis sur une chaise stable, ' +
+        'conviennent à tous, y compris en cas de douleurs articulaires.\n\n' +
+        '1. Rotations des chevilles (10 fois dans chaque sens) pour activer la circulation dans les jambes, ' +
+        'utile après une longue position assise.\n' +
+        '2. Extensions de jambe : tendez une jambe à l\'horizontale, maintenez trois secondes, reposez ' +
+        'doucement — 8 à 10 fois par jambe pour renforcer les cuisses.\n' +
+        '3. Haussements d\'épaules et rotations des bras pour détendre le haut du dos et les épaules, souvent ' +
+        'tendus sans qu\'on s\'en rende compte.\n' +
+        '4. Respiration profonde : inspirez lentement par le nez en gonflant le ventre, expirez par la bouche ' +
+        'deux fois plus lentement — 5 cycles suffisent pour se sentir plus calme.\n' +
+        '5. Terminez par quelques flexions douces du buste vers l\'avant, sans forcer, pour étirer le bas du ' +
+        'dos.\n\n' +
+        'Dix minutes de ces exercices, répétées deux à trois fois par jour, entretiennent la souplesse sans ' +
+        'fatigue.',
+    },
+    {
+      id: 'c19',
+      title: 'Le dessin, une détente à la portée de tous',
+      format: 'Article',
+      length: '5 min',
+      tags: ['Art & peinture'],
+      body:
+        'Pas besoin de savoir dessiner pour en tirer du plaisir : le dessin reste avant tout un moment de ' +
+        'calme et de concentration, peu importe le résultat.\n\n' +
+        '1. Commencez par des objets simples du quotidien (une tasse, une plante, un fruit) plutôt que des ' +
+        'sujets compliqués — l\'important est d\'observer, pas de réussir du premier coup.\n' +
+        '2. Un simple crayon à papier et une feuille suffisent pour commencer ; les couleurs peuvent attendre ' +
+        'que vous ayez pris plaisir à tracer des formes.\n' +
+        '3. Ne gommez pas trop vite : les traits imparfaits font partie du dessin et s\'effacent souvent ' +
+        'd\'eux-mêmes sous les traits suivants.\n' +
+        '4. Dessinez quelques minutes chaque jour plutôt qu\'une longue séance occasionnelle — la régularité ' +
+        'compte plus que la durée pour progresser et se détendre.\n' +
+        '5. Partagez un dessin au forum du Club de temps en temps, même inachevé : le regard des autres ' +
+        'encourage souvent plus qu\'il ne juge.\n\n' +
+        'Le dessin ne demande ni talent particulier ni matériel coûteux — seulement un peu de curiosité.',
     },
   ];
 
