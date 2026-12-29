@@ -16,8 +16,6 @@ export class InterestsService {
         'Jardinage',
         'Spiritualité',
         'Voyage',
-        'Bénévolat',
-        'Jeux de réflexion',
         'Santé',
         'Informations',
         'Autre',
