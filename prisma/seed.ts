@@ -461,6 +461,19 @@ async function main() {
         'encourage souvent plus qu\'il ne juge.\n\n' +
         'Le dessin ne demande ni talent particulier ni matériel coûteux — seulement un peu de curiosité.',
     },
+    {
+      id: 'c20',
+      title: 'Gym douce assise, séance complète de 10 minutes',
+      format: 'Audio',
+      length: '11 min',
+      tags: ['Sport'],
+      // Même principe que c1 (video, pas audio, lié pas hébergé) : une vraie
+      // séance filmée, publique et gratuite, jouée dans le lecteur YouTube
+      // intégré (video_viewer_screen.dart) — jamais un renvoi vers l'appli
+      // ou le site YouTube. Choisie pour son public établi (1,2 M de vues),
+      // en français, assise du début à la fin (jambes, abdos, épaules).
+      videoUrl: 'https://www.youtube.com/watch?v=XOYqccktGxQ',
+    },
   ];
 
   for (const item of content) {
