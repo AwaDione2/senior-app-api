@@ -56,7 +56,7 @@ async function main() {
       title: "10 minutes d'étirements chaque matin",
       format: 'Audio',
       length: '10 min',
-      tags: ['Santé'],
+      tags: ['Sport'],
       // Linked (not hosted) — see ContentItem.videoUrl: unlike the Club
       // lecture PDFs, embedding/linking a public YouTube video needs no
       // Creative Commons/public-domain check, since we never redistribute it.
