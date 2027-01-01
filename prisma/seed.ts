@@ -474,6 +474,95 @@ async function main() {
       // en français, assise du début à la fin (jambes, abdos, épaules).
       videoUrl: 'https://www.youtube.com/watch?v=XOYqccktGxQ',
     },
+    {
+      id: 'c21',
+      title: "Aquarelle pour débutants : 10 techniques de base",
+      format: 'Audio',
+      length: '13 min',
+      tags: ['Art & peinture'],
+      // Chaîne établie (Marie Boudon, 800k+ vues) — matière et gestes bien
+      // visibles à la caméra, complète les Programmes c9/c19 (pas de
+      // matériel coûteux, on progresse pas à pas).
+      videoUrl: 'https://www.youtube.com/watch?v=f3mPWOZ1Xug',
+    },
+    {
+      id: 'c22',
+      title: 'Boule de Suif, de Maupassant — le livre audio complet',
+      format: 'Audio',
+      length: '1h27',
+      tags: ['Lecture'],
+      // Le même texte que la Semaine 2 du Club lecture (c2) mais lu à voix
+      // haute — une alternative pour qui préfère écouter plutôt que lire,
+      // ou fatigue de la vue (voir aussi c12).
+      videoUrl: 'https://www.youtube.com/watch?v=LtoBFFk3tRM',
+    },
+    {
+      id: 'c23',
+      title: 'Les secrets du thiéboudienne, pas à pas',
+      format: 'Audio',
+      length: '17 min',
+      tags: ['Cuisine'],
+      // Chaîne de cuisine sénégalaise (2CGM), 397k vues — la recette filmée
+      // en complément de l'article c7.
+      videoUrl: 'https://www.youtube.com/watch?v=Wa_-BAeN_HE',
+    },
+    {
+      id: 'c24',
+      title: 'Débuter un potager : les bons réflexes',
+      format: 'Audio',
+      length: '9 min',
+      tags: ['Jardinage'],
+      videoUrl: 'https://www.youtube.com/watch?v=NSUQO5PX0EE',
+    },
+    {
+      id: 'c25',
+      title: 'Méditation guidée pour la paix intérieure',
+      format: 'Audio',
+      length: '20 min',
+      tags: ['Spiritualité'],
+      // Volontairement non confessionnelle (pleine conscience, pas de
+      // prière rattachée à une religion précise) pour parler à tous,
+      // cohérent avec "Foi et sérénité" (chip_subtitles.dart).
+      videoUrl: 'https://www.youtube.com/watch?v=aH7Yfzf8-kk',
+    },
+    {
+      id: 'c26',
+      title: 'Notre voyage au Sénégal : Dakar, Gorée, désert de Lompoul',
+      format: 'Audio',
+      length: '17 min',
+      tags: ['Voyage'],
+      videoUrl: 'https://www.youtube.com/watch?v=T9Cyuw1k6DM',
+    },
+    {
+      id: 'c27',
+      title: 'Respiration et relaxation, spécial seniors',
+      format: 'Audio',
+      length: '4 min',
+      tags: ['Santé'],
+      // Remplace le rôle que tenait c1 dans Santé avant son retaguage vers
+      // Sport — distinct de la gym (c1/c20) : ici, sophrologie et souffle.
+      videoUrl: 'https://www.youtube.com/watch?v=Sbbu2N2RJ1g',
+    },
+    {
+      id: 'c28',
+      title: 'Reconnaître les arnaques visant les personnes âgées',
+      format: 'Audio',
+      length: '2 min',
+      tags: ['Informations'],
+      // Source officielle (France TV), complète l'article c16 sur les
+      // arnaques téléphoniques par un reportage court.
+      videoUrl: 'https://www.youtube.com/watch?v=0mKApIMaUqs',
+    },
+    {
+      id: 'c29',
+      title: 'Super-seniors en pleine forme',
+      format: 'Audio',
+      length: '30 min',
+      tags: ['Autre'],
+      // ARTE Regards — pas de thème unique pour "Autre", donc un
+      // documentaire positif et grand public plutôt qu'un sujet de niche.
+      videoUrl: 'https://www.youtube.com/watch?v=vP2qtKWfCh0',
+    },
   ];
 
   for (const item of content) {
