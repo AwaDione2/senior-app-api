@@ -487,14 +487,14 @@ async function main() {
     },
     {
       id: 'c22',
-      title: 'Boule de Suif, de Maupassant — le livre audio complet',
+      title: 'La Rempailleuse, de Maupassant — nouvelle lue à voix haute',
       format: 'Audio',
-      length: '1h27',
+      length: '16 min',
       tags: ['Lecture'],
-      // Le même texte que la Semaine 2 du Club lecture (c2) mais lu à voix
-      // haute — une alternative pour qui préfère écouter plutôt que lire,
-      // ou fatigue de la vue (voir aussi c12).
-      videoUrl: 'https://www.youtube.com/watch?v=LtoBFFk3tRM',
+      // Remplace l'audiobook complet de Boule de suif (1h27, trop long par
+      // rapport au reste du contenu, et doublon du PDF déjà offert dans le
+      // Club lecture c2) par une nouvelle courte, nouvelle pour l'app.
+      videoUrl: 'https://www.youtube.com/watch?v=0ObuWRGfOpQ',
     },
     {
       id: 'c23',
